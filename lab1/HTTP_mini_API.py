@@ -10,7 +10,6 @@ next_id = 1
 
 
 class CMyHandler(BaseHTTPRequestHandler):
-
     def do_GET(self):
         parsed_url = urlparse(self.path)
 
@@ -144,7 +143,8 @@ class CMyHandler(BaseHTTPRequestHandler):
             self.end_headers()
 
 
-server = HTTPServer((HOST, PORT), CMyHandler)
+if __name__ == "__main__":
+    server = HTTPServer((HOST, PORT), CMyHandler)
 
-print(f"Server listenning on {PORT}")
-server.serve_forever()
+    print(f"Server listenning on {PORT}")
+    server.serve_forever()
