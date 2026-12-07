@@ -1,4 +1,3 @@
-
 from http.server import HTTPServer, BaseHTTPRequestHandler
 import ssl
 import json
@@ -135,12 +134,13 @@ class CMTLSHandler(BaseHTTPRequestHandler):
         self.wfile.write(body)
 
 
-BASE_DIR = Path(__file__).resolve().parent
+if __name__ == "__main__":
+    BASE_DIR = Path(__file__).resolve().parent
 
-https_server = HTTPServer(
-    ("0.0.0.0", 8443),
-    CMyHandler
-)
+    https_server = HTTPServer(
+        ("0.0.0.0", 8443),
+        CMyHandler
+    )
 
 https_context = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
 https_context.minimum_version = ssl.TLSVersion.TLSv1_2
