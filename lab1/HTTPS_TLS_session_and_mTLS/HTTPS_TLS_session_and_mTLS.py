@@ -142,61 +142,61 @@ if __name__ == "__main__":
         CMyHandler
     )
 
-https_context = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
-https_context.minimum_version = ssl.TLSVersion.TLSv1_2
+    https_context = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
+    https_context.minimum_version = ssl.TLSVersion.TLSv1_2
 
-https_context.load_cert_chain(
-    certfile=str(BASE_DIR / "server.crt"),
-    keyfile=str(BASE_DIR / "server.key")
-)
+    https_context.load_cert_chain(
+        certfile=str(BASE_DIR / "server.crt"),
+        keyfile=str(BASE_DIR / "server.key")
+    )
 
-https_server.socket = https_context.wrap_socket(
-    https_server.socket,
-    server_side=True
-)
-
-
-mtls_server = HTTPServer(
-    ("0.0.0.0", 8444),
-    CMTLSHandler
-)
-
-mtls_context = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
-mtls_context.minimum_version = ssl.TLSVersion.TLSv1_2
-
-mtls_context.load_cert_chain(
-    certfile=str(BASE_DIR / "server.crt"),
-    keyfile=str(BASE_DIR / "server.key")
-)
-
-mtls_context.load_verify_locations(
-    cafile=str(BASE_DIR / "ca.crt")
-)
-
-mtls_context.verify_mode = ssl.CERT_REQUIRED
-
-mtls_server.socket = mtls_context.wrap_socket(
-    mtls_server.socket,
-    server_side=True
-)
+    https_server.socket = https_context.wrap_socket(
+        https_server.socket,
+        server_side=True
+    )
 
 
-https_thread = threading.Thread(
-    target=https_server.serve_forever,
-    daemon=True
-)
+    mtls_server = HTTPServer(
+        ("0.0.0.0", 8444),
+        CMTLSHandler
+    )
 
-https_thread.start()
+    mtls_context = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
+    mtls_context.minimum_version = ssl.TLSVersion.TLSv1_2
 
-print("HTTPS server running on port 8443", flush=True)
-print("mTLS server running on port 8444", flush=True)
+    mtls_context.load_cert_chain(
+        certfile=str(BASE_DIR / "server.crt"),
+        keyfile=str(BASE_DIR / "server.key")
+    )
 
-try:
-    mtls_server.serve_forever()
-except KeyboardInterrupt:
-    print("\nStopping servers...")
-finally:
-    mtls_server.shutdown()
-    https_server.shutdown()
-    mtls_server.server_close()
-    https_server.server_close()
+    mtls_context.load_verify_locations(
+        cafile=str(BASE_DIR / "ca.crt")
+    )
+
+    mtls_context.verify_mode = ssl.CERT_REQUIRED
+
+    mtls_server.socket = mtls_context.wrap_socket(
+        mtls_server.socket,
+        server_side=True
+    )
+
+
+    https_thread = threading.Thread(
+        target=https_server.serve_forever,
+        daemon=True
+    )
+
+    https_thread.start()
+
+    print("HTTPS server running on port 8443", flush=True)
+    print("mTLS server running on port 8444", flush=True)
+
+    try:
+        mtls_server.serve_forever()
+    except KeyboardInterrupt:
+        print("\nStopping servers...")
+    finally:
+        mtls_server.shutdown()
+        https_server.shutdown()
+        mtls_server.server_close()
+        https_server.server_close()
