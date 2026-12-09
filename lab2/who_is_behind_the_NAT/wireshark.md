@@ -64,7 +64,7 @@ I repeated the same steps for the other connections with matching SYN signatures
 | 8 | 253160 |
 
 ## Build the flag
-I sorted the fragments from 1 to 8 and joined them without spaces or separators. The final flag is:
+I sorted the fragments from 1 to 8 and joined them. The final flag is:
 ```text
 netsec{c9c6deaf53b3c18bd02028fcb19d1198d99c654edc253160}
 ```
