@@ -1,7 +1,6 @@
-# Wireshark analysis
+# Who is behind the NAT?
 
 ## Find the administrator login
-
 I used this filter to find the administrator login request:
 ```text
 http.request.method == "POST" && http.request.uri == "/admin/login"
@@ -21,8 +20,8 @@ I selected the initial SYN packet with the ACK flag unset:
 ```text
 tcp.stream == 67 && tcp.flags.syn == 1 && tcp.flags.ack == 0
 ```
-
 ![Initial SYN packet](images/filtro3.png)
+
 ## Find SYN packets with matching values
 I used the observed TTL, window size, MSS and window scale shift of the login SYN to filter the other SYN packets:
 ```text
@@ -36,7 +35,6 @@ For each matching SYN, I also checked that the TCP options appeared in the same 
 ```text
 MSS → SACK permitted → Timestamps → NOP → Window scale
 ```
-![Matching SYN packets](images/filtro5.png)
 
 Packet 91 had the same signature and belonged to TCP stream 9:
 ![Packet 91, TCP stream 9](images/stream9.png)
@@ -44,7 +42,7 @@ Packet 91 had the same signature and belonged to TCP stream 9:
 ## Extract the X-Trace fragments
 I selected stream 9 to inspect its HTTP request:
 ```text
-tcp.stream == 9
+tcp.stream == 9 && http.request
 ```
 
 The request contained `X-Trace: 5-b19d11`, which provided the fifth fragment.

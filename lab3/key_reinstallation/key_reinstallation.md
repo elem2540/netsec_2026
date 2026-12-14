@@ -1,4 +1,4 @@
-# Key Reinstallation 
+# Key Reinstallation
 
 ## Capture the handshake
 I applied the eapol filter to inspect the frames involved in the WPA2 4-way handshake:
@@ -19,15 +19,21 @@ wlan.ta == 3c:22:fb:d1:fe:f5 && wlan.fc.protected == 1
 ## Analyze the frames sent by the device with MAC address 3c:22:fb:d1:fe:f5
 I noticed that several frames transmitted by the same client have repeated PNs. This is important because reusing the same encryption key and CCMP nonce can result in the reuse of the same keystream.
 I selected frames 192 and 425:
+
 ![Packet 192](images/pack192.png)
 ![Packet 425](images/pack425.png)
-As we can see that in the packet 192 and 425 share the same PN, but the size is different:
+As we can see the packets 192 and 425 share the same PN, but the size is different:
 
-| Packets  | 192                 | 425                 | 
-|---|---------------------|---------------------|
+| Packets     | 192                 | 425                 | 
+|-------------|---------------------|---------------------|
 | Transmitter | `3c:22:fb:d1:fe:f5` | `3c:22:fb:d1:fe:f5` |
-| PN | 0x000000000008      | 0x000000000008      |
-| Size | 1423 bytes          | 238 bytes           |
+| PN          | 0x000000000008      | 0x000000000008      |
+| Size        | 1423 bytes          | 238 bytes           |
 
 I chose these two frames because packet 192 matches the size of expense-form.txt. This means that I can use the document as plaintext to recover the encryption keystream and decrypt the payload of packet 425.
-To do this I wrote a Python script to recover the keystream through XOR and obtain the flag.
+
+## Find the flag
+To do this I wrote a Python script to recover the keystream through XOR and obtain the flag:
+```text
+netsec{c404583e6823216e80adc3885aa0c35c}
+```

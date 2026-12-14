@@ -1,4 +1,4 @@
-# Wireshark analysis
+# Which app is calling home?
 
 ## Find TLS ClientHello packets
 I used this filter to find TLS ClientHello packets:
@@ -30,7 +30,7 @@ tls.handshake.ja4 == "t13d1516h2_8daaf6152771_9829734ff3cf"
 I compared the complete JA4 fingerprint because different applications can share some of its parts. The source IP address alone was not enough, since the same PC could run both the malware and a browser.
 
 ## Extract the SNI fragments
-For each of the eight matching connections, I took the first label of its SNI, consisting of six hexadecimal characters. I kept the connections in capture order and obtained the following fragments:
+For each of the eight matching connections, I took the first label of its SNI, consisting of six hexadecimal characters. I obtained the following fragments:
 
 | Capture order | Fragment |
 |---|---|

@@ -21,8 +21,8 @@ hashcat -m 22000 capture-3.hc22000 --show
 ![Recover passwords](images/show.png)
 
 **Recovered passwords:**
-- `Acme112284` — incomplete handshake.
-- `Acme668783` — complete handshakes and successful traffic decryption.
+- `Acme112284`:  incomplete handshake.
+- `Acme668783`: complete handshakes and successful traffic decryption.
 
 ## Analyze WPA2 handshakes in Wireshark
 Display EAPOL authentication packets:
@@ -31,12 +31,13 @@ eapol
 ```
 ![Eapol filter](images/filtro1.png)
 
-The clients associated with `Acme668783` completed all four messages of the WPA2 4-way handshake, while the client associated with `Acme112284` exchanged only messages 1 and 2.
+The client associated with `Acme668783` completed all four messages of the WPA2 4-way handshake, while the client associated with `Acme112284` exchanged only messages 1 and 2.
 
 ## Decrypt the Wi-Fi traffic
 In Wireshark, navigate to:
-
-**Edit → Preferences → Protocols → IEEE 802.11 → Decryption keys**
+```text
+Edit → Preferences → Protocols → IEEE 802.11 → Decryption keys
+```
 
 Enable decryption and add:
 ```text
@@ -58,15 +59,18 @@ http.request.method == "POST"
 ```
 ![HTTP request POST filter](images/filtro3.png)
 
-The relevant request is in packet **1573**:
+The relevant request is in packet `1573`:
 ```text
 POST /api/notes HTTP/1.1
 Host: intranet.acme.test
 Content-Type: text/plain
 ```
 
-Right-click the packet and select **Follow → TCP Stream** to inspect the HTTP request body.
+Right-click the packet and select `Follow → TCP Stream` to inspect the HTTP request body.
+
 ![TCP flow](images/flag.png)
 
 The final flag is:
-**Flag:** `netsec{81f2e8756d64f07c48b1eb6fb4716190}`
+```text
+netsec{81f2e8756d64f07c48b1eb6fb4716190}
+```
